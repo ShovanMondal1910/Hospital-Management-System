@@ -1,6 +1,7 @@
 package controllers;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,44 +9,38 @@ public class FileIO {
 
     public static List<String> readFile(String filePath) {
         List<String> lines = new ArrayList<>();
-        
-        try {
-            File file = new File(filePath);
-            if (!file.exists()) {
-                file.createNewFile();
-                return lines;
-            }
+        File file = new File(filePath);
 
-            BufferedReader reader = new BufferedReader(new FileReader(file));
+        if (!file.exists()) {
+            return lines;
+        }
+
+        try (BufferedReader reader = new BufferedReader(
+                new InputStreamReader(new FileInputStream(file), StandardCharsets.UTF_8))) {
             String line;
-            
             while ((line = reader.readLine()) != null) {
                 if (!line.trim().isEmpty()) {
                     lines.add(line);
                 }
             }
-            reader.close();
-
         } catch (IOException e) {
             e.printStackTrace();
         }
-        
+
         return lines;
     }
 
     public static boolean writeFile(String filePath, List<String> lines) {
-        try {
-            FileWriter writer = new FileWriter(filePath, false);
-            BufferedWriter buffer = new BufferedWriter(writer);
-            
+        File file = new File(filePath);
+        ensureParentDirExists(file);
+
+        try (BufferedWriter buffer = new BufferedWriter(
+                new OutputStreamWriter(new FileOutputStream(file, false), StandardCharsets.UTF_8))) {
             for (String line : lines) {
                 buffer.write(line);
                 buffer.newLine();
             }
-            
-            buffer.close();
             return true;
-
         } catch (IOException e) {
             e.printStackTrace();
             return false;
@@ -53,16 +48,14 @@ public class FileIO {
     }
 
     public static boolean appendToFile(String filePath, String data) {
-        try {
-            FileWriter writer = new FileWriter(filePath, true);
-            BufferedWriter buffer = new BufferedWriter(writer);
-            
+        File file = new File(filePath);
+        ensureParentDirExists(file);
+
+        try (BufferedWriter buffer = new BufferedWriter(
+                new OutputStreamWriter(new FileOutputStream(file, true), StandardCharsets.UTF_8))) {
             buffer.write(data);
             buffer.newLine();
-            buffer.close();
-            
             return true;
-
         } catch (IOException e) {
             e.printStackTrace();
             return false;
@@ -70,21 +63,24 @@ public class FileIO {
     }
 
     public static boolean fileExists(String filePath) {
-        File file = new File(filePath);
-        return file.exists();
+        return new File(filePath).exists();
     }
 
     public static boolean createFile(String filePath) {
         try {
             File file = new File(filePath);
-            if (!file.exists()) {
-                file.createNewFile();
-                return true;
-            }
-            return false;
+            ensureParentDirExists(file);
+            return file.createNewFile();
         } catch (IOException e) {
             e.printStackTrace();
             return false;
+        }
+    }
+
+    private static void ensureParentDirExists(File file) {
+        File parent = file.getParentFile();
+        if (parent != null && !parent.exists()) {
+            parent.mkdirs();
         }
     }
 }
