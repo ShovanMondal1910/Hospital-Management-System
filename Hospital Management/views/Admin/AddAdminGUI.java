@@ -174,7 +174,7 @@ public class AddAdminGUI extends JFrame implements ActionListener {
         String name = txtName.getText().trim();
         String gender = rbFemale.isSelected() ? "Female" : "Male";
         String nid = txtNID.getText().trim();
-        String address = txtAddress.getText().trim();
+        String address = txtAddress.getText().trim().replace("\n", " ").replace("\r", " ");
         String phone = txtPhoneNumber.getText().trim();
         String joinAs = (String) cmbJoinAs.getSelectedItem();
 

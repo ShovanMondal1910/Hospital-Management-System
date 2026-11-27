@@ -52,10 +52,7 @@ public class User {
     }
 
     public String toStringUser() {
-        return "User ID: " + this.userID + ", " +
-                "Password: " + this.password + ", " +
-                "Email: " + this.email + ", " +
-                "Role: " + this.role;
+        return this.userID + ", " + this.password + ", " + this.email + ", " + this.role;
     }
 
     @Override

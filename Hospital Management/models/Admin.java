@@ -84,14 +84,14 @@ public class Admin extends User {
     }
 
     public String toStringAdmin() {
-        return "User ID: " + this.userID + ", " +
-                "Name: " + this.name + ", " +
-                "Gender: " + this.gender + ", " +
-                "NID: " + this.NID + ", " +
-                "Address: " + this.address + ", " +
-                "Phone Number: " + this.phoneNumber + ", " +
-                "Email: " + this.email + ", " +
-                "Join As: " + this.joinAs;
+        return this.userID + ", " +
+                this.name + ", " +
+                this.gender + ", " +
+                this.NID + ", " +
+                this.address + ", " +
+                this.phoneNumber + ", " +
+                this.email + ", " +
+                this.joinAs;
     }
 
     @Override
