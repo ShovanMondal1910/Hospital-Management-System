@@ -1,2 +1,0 @@
-101,Single,80.00,1,1,Occupied,true,true,true,true,true,true,true,true,true,true,1st Floor,North,100.00,Garden,P-10001,D-20000,N-39319,2025-11-21T01:36:51.0244019,,true,true,true,24/7 service,0.00,For Premium customer,5
-102,Single,80.00,1,0,Available,true,true,true,true,true,true,true,true,true,true,1st Floor,North,100.00,Garden,,,,,,true,true,true,24/7,0.00,,5
