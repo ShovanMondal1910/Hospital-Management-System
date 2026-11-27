@@ -3,7 +3,6 @@ package models;
 public class Admin extends User {
     // Fields specific to Admin (userID, email, password, and role are inherited from User)
     private String name;
-    private String photo;
     private String gender;
     private String NID;
     private String address;
@@ -15,11 +14,10 @@ public class Admin extends User {
         super();
     }
 
-    public Admin(String userID, String name, String photo, String gender, String NID,
+    public Admin(String userID, String name, String gender, String NID,
                  String address, String phoneNumber, String email, String joinAs) {
         super(userID, "", email, 1);
         this.name = name;
-        this.photo = photo;
         this.gender = gender;
         this.NID = NID;
         this.address = address;
@@ -43,14 +41,6 @@ public class Admin extends User {
 
     public void setName(String name) {
         this.name = name;
-    }
-
-    public String getPhoto() {
-        return photo;
-    }
-
-    public void setPhoto(String photo) {
-        this.photo = photo;
     }
 
     public String getGender() {
@@ -96,7 +86,6 @@ public class Admin extends User {
     public String toStringAdmin() {
         return "User ID: " + this.userID + ", " +
                 "Name: " + this.name + ", " +
-                "Photo: " + this.photo + ", " +
                 "Gender: " + this.gender + ", " +
                 "NID: " + this.NID + ", " +
                 "Address: " + this.address + ", " +
