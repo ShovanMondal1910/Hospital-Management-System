@@ -72,6 +72,7 @@ The project is structured according to the **Model-View-Controller (MVC)** patte
   - `Customer.java`: Inherits from `User` with customer/patient profile details (Role: 3).
 - **Controllers (`controllers/`)**:
   - `FileIO.java`: Static utility class utilizing modern Java Try-with-resources and UTF-8 encoding for safe file operations.
+  - `UserIdGenerator.java`: Auto-generates unique, arbitrary 6-digit numeric User IDs.
   - `AuthController.java`: Verifies user credentials, resolves roles, and handles password management.
   - `AdminController.java`: Central business logic for admin operations.
   - `StaffController.java`: Central business logic for staff operations.
@@ -94,6 +95,7 @@ Hospital-Management-System/
 └── Hospital Management/
     ├── controllers/
     │   ├── AuthController.java                # Authentication logic & role resolution
+    │   ├── UserIdGenerator.java               # Arbitrary 6-digit numeric User ID generator
     │   ├── AdminController.java               # Business logic & file orchestration for Admins
     │   ├── StaffController.java               # Business logic & file orchestration for Staff
     │   ├── CustomerController.java            # Business logic & file orchestration for Customers

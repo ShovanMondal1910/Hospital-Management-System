@@ -1,6 +1,7 @@
 package views.Admin;
 
 import controllers.AdminController;
+import controllers.UserIdGenerator;
 import models.Admin;
 
 import javax.swing.*;
@@ -54,7 +55,7 @@ public class AddAdminGUI extends JFrame implements ActionListener {
         JLabel lblUserID = new JLabel("User ID:");
         lblUserID.setBounds(40, 15, 110, 25);
         panel.add(lblUserID);
-        txtUserID = new JTextField();
+        txtUserID = new JTextField(UserIdGenerator.generateNextUserId(1));
         txtUserID.setBounds(160, 15, 230, 25);
         panel.add(txtUserID);
 
@@ -192,6 +193,19 @@ public class AddAdminGUI extends JFrame implements ActionListener {
         }
 
         Admin admin = getAdminFromForm();
+
+        if (!UserIdGenerator.isValid6DigitId(admin.getUserID())) {
+            JOptionPane.showMessageDialog(this, "User ID must be a 6-digit number.",
+                    "Validation Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (UserIdGenerator.isIdTaken(admin.getUserID())) {
+            JOptionPane.showMessageDialog(this, "User ID " + admin.getUserID() + " is already in use. Please use a unique 6-digit ID.",
+                    "Duplicate User ID", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         AdminController adminController = new AdminController();
 
         if (adminController.addAdmin(admin)) {
@@ -208,7 +222,7 @@ public class AddAdminGUI extends JFrame implements ActionListener {
 
     // View Reset
     private void resetForm() {
-        txtUserID.setText("");
+        txtUserID.setText(UserIdGenerator.generateNextUserId(1));
         txtPassword.setText("");
         txtEmail.setText("");
         txtName.setText("");

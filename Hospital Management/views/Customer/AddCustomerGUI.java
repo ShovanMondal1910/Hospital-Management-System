@@ -1,6 +1,7 @@
 package views.Customer;
 
 import controllers.CustomerController;
+import controllers.UserIdGenerator;
 import models.Customer;
 
 import javax.swing.*;
@@ -56,7 +57,7 @@ public class AddCustomerGUI extends JFrame implements ActionListener {
         JLabel lblUserID = new JLabel("User ID:");
         lblUserID.setBounds(40, 15, 110, 25);
         panel.add(lblUserID);
-        txtUserID = new JTextField();
+        txtUserID = new JTextField(UserIdGenerator.generateNextUserId(3));
         txtUserID.setBounds(160, 15, 230, 25);
         panel.add(txtUserID);
 
@@ -197,6 +198,23 @@ public class AddCustomerGUI extends JFrame implements ActionListener {
         }
 
         Customer customer = getCustomerFromForm();
+
+        if (!UserIdGenerator.isValid6DigitId(customer.getUserID())) {
+            JOptionPane.showMessageDialog(this,
+                    "User ID must be a 6-digit number.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (UserIdGenerator.isIdTaken(customer.getUserID())) {
+            JOptionPane.showMessageDialog(this,
+                    "User ID " + customer.getUserID() + " is already in use. Please use a unique 6-digit ID.",
+                    "Duplicate User ID",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         if (customerController.addCustomer(customer)) {
             JOptionPane.showMessageDialog(this,
                     "Customer Added Successfully!\n\n" + customer.toStringCustomer(),
@@ -213,7 +231,7 @@ public class AddCustomerGUI extends JFrame implements ActionListener {
 
     // Reset Form Fields
     private void resetForm() {
-        txtUserID.setText("");
+        txtUserID.setText(UserIdGenerator.generateNextUserId(3));
         txtPassword.setText("");
         txtEmail.setText("");
         txtName.setText("");

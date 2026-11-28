@@ -1,6 +1,7 @@
 package views.Staff;
 
 import controllers.StaffController;
+import controllers.UserIdGenerator;
 import models.Staff;
 
 import javax.swing.*;
@@ -56,7 +57,7 @@ public class AddStaffGUI extends JFrame implements ActionListener {
         JLabel lblUserID = new JLabel("User ID:");
         lblUserID.setBounds(40, 15, 110, 25);
         panel.add(lblUserID);
-        txtUserID = new JTextField();
+        txtUserID = new JTextField(UserIdGenerator.generateNextUserId(2));
         txtUserID.setBounds(160, 15, 230, 25);
         panel.add(txtUserID);
 
@@ -197,6 +198,23 @@ public class AddStaffGUI extends JFrame implements ActionListener {
         }
 
         Staff staff = getStaffFromForm();
+
+        if (!UserIdGenerator.isValid6DigitId(staff.getUserID())) {
+            JOptionPane.showMessageDialog(this,
+                    "User ID must be a 6-digit number.",
+                    "Validation Error",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        if (UserIdGenerator.isIdTaken(staff.getUserID())) {
+            JOptionPane.showMessageDialog(this,
+                    "User ID " + staff.getUserID() + " is already in use. Please use a unique 6-digit ID.",
+                    "Duplicate User ID",
+                    JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
         if (staffController.addStaff(staff)) {
             JOptionPane.showMessageDialog(this,
                     "Staff Added Successfully!\n\n" + staff.toStringStaff(),
@@ -213,7 +231,7 @@ public class AddStaffGUI extends JFrame implements ActionListener {
 
     // Reset Form Fields
     private void resetForm() {
-        txtUserID.setText("");
+        txtUserID.setText(UserIdGenerator.generateNextUserId(2));
         txtPassword.setText("");
         txtEmail.setText("");
         txtName.setText("");
