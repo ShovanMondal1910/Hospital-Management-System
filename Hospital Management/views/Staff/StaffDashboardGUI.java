@@ -8,7 +8,6 @@ import views.Customer.UpdateCustomerGUI;
 import views.Customer.ViewAllCustomerGUI;
 
 import javax.swing.*;
-import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
