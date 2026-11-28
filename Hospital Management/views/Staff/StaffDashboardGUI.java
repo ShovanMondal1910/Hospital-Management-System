@@ -1,11 +1,19 @@
 package views.Staff;
 
 import models.User;
+import views.Appointment.BookAppointmentGUI;
+import views.Appointment.RescheduleAppointmentGUI;
+import views.Appointment.ViewAllAppointmentsGUI;
 import views.Auth.LoginGUI;
 import views.Customer.AddCustomerGUI;
 import views.Customer.DeleteCustomerGUI;
 import views.Customer.UpdateCustomerGUI;
 import views.Customer.ViewAllCustomerGUI;
+import views.Doctor.ViewAllDoctorGUI;
+import views.Room.AdmitPatientGUI;
+import views.Room.DischargePatientGUI;
+import views.Room.ManageRoomsGUI;
+import views.Room.ViewAllRoomsGUI;
 
 import javax.swing.*;
 import java.awt.*;
@@ -16,9 +24,15 @@ public class StaffDashboardGUI extends JFrame implements ActionListener {
 
     private User currentUser;
 
-    // Buttons
+    // Left Column: Patient & Bed Allocation
     private JButton btnAddCustomer, btnUpdateCustomer, btnDeleteCustomer, btnViewCustomers;
-    private JButton btnViewStaff;
+    private JButton btnAdmitPatient, btnDischargePatient;
+
+    // Right Column: Appointments, Doctors, and Rooms
+    private JButton btnViewDoctors, btnBookAppointment, btnManageAppointments, btnRescheduleAppointment;
+    private JButton btnViewRooms, btnManageRooms;
+
+    // Bottom Navigation
     private JButton btnChangePassword, btnLogout, btnExit;
 
     public StaffDashboardGUI() {
@@ -33,7 +47,7 @@ public class StaffDashboardGUI extends JFrame implements ActionListener {
 
     private void initFrame() {
         setTitle("Staff Dashboard");
-        setSize(500, 380);
+        setSize(700, 480);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -46,33 +60,63 @@ public class StaffDashboardGUI extends JFrame implements ActionListener {
         lblHeader.setBorder(BorderFactory.createEmptyBorder(15, 0, 10, 0));
         add(lblHeader, BorderLayout.NORTH);
 
-        // Center Panel: Simple Customer/Patient operations
-        JPanel centerPanel = new JPanel(new GridLayout(5, 1, 10, 10));
-        centerPanel.setBorder(BorderFactory.createTitledBorder("Customer / Patient Operations"));
+        // Center Panel: 2 Columns
+        JPanel centerPanel = new JPanel(new GridLayout(1, 2, 15, 10));
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
+
+        // 1. Patient & Bed Allocation Column
+        JPanel pnlPatientBeds = new JPanel(new GridLayout(6, 1, 8, 8));
+        pnlPatientBeds.setBorder(BorderFactory.createTitledBorder("Patients & Bed Allocation"));
 
         btnAddCustomer = new JButton("Add Customer");
         btnUpdateCustomer = new JButton("Update Customer");
         btnDeleteCustomer = new JButton("Delete Customer");
         btnViewCustomers = new JButton("View All Customers");
-        btnViewStaff = new JButton("View Staff List");
+        btnAdmitPatient = new JButton("Admit Patient to Bed");
+        btnDischargePatient = new JButton("Discharge Patient");
 
         btnAddCustomer.addActionListener(this);
         btnUpdateCustomer.addActionListener(this);
         btnDeleteCustomer.addActionListener(this);
         btnViewCustomers.addActionListener(this);
-        btnViewStaff.addActionListener(this);
+        btnAdmitPatient.addActionListener(this);
+        btnDischargePatient.addActionListener(this);
 
-        centerPanel.add(btnAddCustomer);
-        centerPanel.add(btnUpdateCustomer);
-        centerPanel.add(btnDeleteCustomer);
-        centerPanel.add(btnViewCustomers);
-        centerPanel.add(btnViewStaff);
+        pnlPatientBeds.add(btnAddCustomer);
+        pnlPatientBeds.add(btnUpdateCustomer);
+        pnlPatientBeds.add(btnDeleteCustomer);
+        pnlPatientBeds.add(btnViewCustomers);
+        pnlPatientBeds.add(btnAdmitPatient);
+        pnlPatientBeds.add(btnDischargePatient);
 
-        // Wrapper for padding
-        JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        centerPanel.setPreferredSize(new Dimension(380, 220));
-        wrapper.add(centerPanel);
-        add(wrapper, BorderLayout.CENTER);
+        // 2. Doctors, Appointments & Rooms Column
+        JPanel pnlAptDoctors = new JPanel(new GridLayout(6, 1, 8, 8));
+        pnlAptDoctors.setBorder(BorderFactory.createTitledBorder("Appointments & Rooms"));
+
+        btnViewDoctors = new JButton("View Doctors & Schedules");
+        btnBookAppointment = new JButton("Book Patient Appointment");
+        btnManageAppointments = new JButton("View All Appointments");
+        btnRescheduleAppointment = new JButton("Reschedule Appointment");
+        btnViewRooms = new JButton("View Room & Bed Status");
+        btnManageRooms = new JButton("Configure Beds / Rooms");
+
+        btnViewDoctors.addActionListener(this);
+        btnBookAppointment.addActionListener(this);
+        btnManageAppointments.addActionListener(this);
+        btnRescheduleAppointment.addActionListener(this);
+        btnViewRooms.addActionListener(this);
+        btnManageRooms.addActionListener(this);
+
+        pnlAptDoctors.add(btnViewDoctors);
+        pnlAptDoctors.add(btnBookAppointment);
+        pnlAptDoctors.add(btnManageAppointments);
+        pnlAptDoctors.add(btnRescheduleAppointment);
+        pnlAptDoctors.add(btnViewRooms);
+        pnlAptDoctors.add(btnManageRooms);
+
+        centerPanel.add(pnlPatientBeds);
+        centerPanel.add(pnlAptDoctors);
+        add(centerPanel, BorderLayout.CENTER);
 
         // Bottom Bar
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
@@ -100,8 +144,22 @@ public class StaffDashboardGUI extends JFrame implements ActionListener {
             new DeleteCustomerGUI().setVisible(true);
         } else if (src == btnViewCustomers) {
             new ViewAllCustomerGUI().setVisible(true);
-        } else if (src == btnViewStaff) {
-            new ViewAllStaffGUI().setVisible(true);
+        } else if (src == btnAdmitPatient) {
+            new AdmitPatientGUI().setVisible(true);
+        } else if (src == btnDischargePatient) {
+            new DischargePatientGUI().setVisible(true);
+        } else if (src == btnViewDoctors) {
+            new ViewAllDoctorGUI().setVisible(true);
+        } else if (src == btnBookAppointment) {
+            new BookAppointmentGUI().setVisible(true);
+        } else if (src == btnManageAppointments) {
+            new ViewAllAppointmentsGUI().setVisible(true);
+        } else if (src == btnRescheduleAppointment) {
+            new RescheduleAppointmentGUI().setVisible(true);
+        } else if (src == btnViewRooms) {
+            new ViewAllRoomsGUI().setVisible(true);
+        } else if (src == btnManageRooms) {
+            new ManageRoomsGUI().setVisible(true);
         } else if (src == btnChangePassword) {
             String uId = (currentUser != null && currentUser.getUserID() != null) ? currentUser.getUserID() : "";
             new views.Auth.ChangePasswordGUI(uId).setVisible(true);

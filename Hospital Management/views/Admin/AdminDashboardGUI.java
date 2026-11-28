@@ -6,10 +6,15 @@ import views.Customer.AddCustomerGUI;
 import views.Customer.DeleteCustomerGUI;
 import views.Customer.UpdateCustomerGUI;
 import views.Customer.ViewAllCustomerGUI;
+import views.Doctor.AddDoctorGUI;
+import views.Doctor.DeleteDoctorGUI;
+import views.Doctor.UpdateDoctorGUI;
+import views.Doctor.ViewAllDoctorGUI;
 import views.Staff.AddStaffGUI;
 import views.Staff.DeleteStaffGUI;
 import views.Staff.UpdateStaffGUI;
 import views.Staff.ViewAllStaffGUI;
+import views.Room.ViewAllRoomsGUI;
 
 import javax.swing.*;
 import java.awt.*;
@@ -26,8 +31,10 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
     private JButton btnAddStaff, btnUpdateStaff, btnDeleteStaff, btnViewStaff;
     // Customer buttons
     private JButton btnAddCustomer, btnUpdateCustomer, btnDeleteCustomer, btnViewCustomers;
+    // Doctor buttons
+    private JButton btnAddDoctor, btnUpdateDoctor, btnDeleteDoctor, btnViewDoctors;
     // Navigation
-    private JButton btnChangePassword, btnLogout, btnExit;
+    private JButton btnAppointments, btnRooms, btnChangePassword, btnLogout, btnExit;
 
     public AdminDashboardGUI() {
         this(new User("Admin", "", "admin@hospital.com", 1));
@@ -41,7 +48,7 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
 
     private void initFrame() {
         setTitle("Admin Dashboard");
-        setSize(700, 480);
+        setSize(780, 560);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -54,11 +61,11 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
         lblHeader.setBorder(BorderFactory.createEmptyBorder(15, 0, 10, 0));
         add(lblHeader, BorderLayout.NORTH);
 
-        // Center: 3 simple columns
-        JPanel centerPanel = new JPanel(new GridLayout(1, 3, 10, 10));
-        centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 15, 10, 15));
+        // Center: 2x2 Grid of Management Modules
+        JPanel centerPanel = new JPanel(new GridLayout(2, 2, 15, 15));
+        centerPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20));
 
-        // 1. Admin Column
+        // 1. Admin Module
         JPanel pnlAdmin = new JPanel(new GridLayout(4, 1, 8, 8));
         pnlAdmin.setBorder(BorderFactory.createTitledBorder("Admin Management"));
         btnAddAdmin = new JButton("Add Admin");
@@ -74,7 +81,7 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
         pnlAdmin.add(btnDeleteAdmin);
         pnlAdmin.add(btnViewAdmins);
 
-        // 2. Staff Column
+        // 2. Staff Module
         JPanel pnlStaff = new JPanel(new GridLayout(4, 1, 8, 8));
         pnlStaff.setBorder(BorderFactory.createTitledBorder("Staff Management"));
         btnAddStaff = new JButton("Add Staff");
@@ -90,7 +97,7 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
         pnlStaff.add(btnDeleteStaff);
         pnlStaff.add(btnViewStaff);
 
-        // 3. Customer Column
+        // 3. Customer Module
         JPanel pnlCustomer = new JPanel(new GridLayout(4, 1, 8, 8));
         pnlCustomer.setBorder(BorderFactory.createTitledBorder("Customer Management"));
         btnAddCustomer = new JButton("Add Customer");
@@ -106,19 +113,42 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
         pnlCustomer.add(btnDeleteCustomer);
         pnlCustomer.add(btnViewCustomers);
 
+        // 4. Doctor Module
+        JPanel pnlDoctor = new JPanel(new GridLayout(4, 1, 8, 8));
+        pnlDoctor.setBorder(BorderFactory.createTitledBorder("Doctor Management"));
+        btnAddDoctor = new JButton("Add Doctor");
+        btnUpdateDoctor = new JButton("Update Doctor");
+        btnDeleteDoctor = new JButton("Delete Doctor");
+        btnViewDoctors = new JButton("View All Doctors");
+        btnAddDoctor.addActionListener(this);
+        btnUpdateDoctor.addActionListener(this);
+        btnDeleteDoctor.addActionListener(this);
+        btnViewDoctors.addActionListener(this);
+        pnlDoctor.add(btnAddDoctor);
+        pnlDoctor.add(btnUpdateDoctor);
+        pnlDoctor.add(btnDeleteDoctor);
+        pnlDoctor.add(btnViewDoctors);
+
         centerPanel.add(pnlAdmin);
         centerPanel.add(pnlStaff);
         centerPanel.add(pnlCustomer);
+        centerPanel.add(pnlDoctor);
         add(centerPanel, BorderLayout.CENTER);
 
         // Bottom Bar
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+        btnAppointments = new JButton("All Appointments");
+        btnRooms = new JButton("Manage Rooms & Beds");
         btnChangePassword = new JButton("Change Password");
         btnLogout = new JButton("Logout");
         btnExit = new JButton("Exit");
+        btnAppointments.addActionListener(this);
+        btnRooms.addActionListener(this);
         btnChangePassword.addActionListener(this);
         btnLogout.addActionListener(this);
         btnExit.addActionListener(this);
+        bottomPanel.add(btnAppointments);
+        bottomPanel.add(btnRooms);
         bottomPanel.add(btnChangePassword);
         bottomPanel.add(btnLogout);
         bottomPanel.add(btnExit);
@@ -159,8 +189,22 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
         } else if (src == btnViewCustomers) {
             new ViewAllCustomerGUI().setVisible(true);
         }
+        // Doctor actions
+        else if (src == btnAddDoctor) {
+            new AddDoctorGUI().setVisible(true);
+        } else if (src == btnUpdateDoctor) {
+            new UpdateDoctorGUI().setVisible(true);
+        } else if (src == btnDeleteDoctor) {
+            new DeleteDoctorGUI().setVisible(true);
+        } else if (src == btnViewDoctors) {
+            new ViewAllDoctorGUI().setVisible(true);
+        }
         // System actions
-        else if (src == btnChangePassword) {
+        else if (src == btnAppointments) {
+            new views.Appointment.ViewAllAppointmentsGUI().setVisible(true);
+        } else if (src == btnRooms) {
+            new ViewAllRoomsGUI().setVisible(true);
+        } else if (src == btnChangePassword) {
             String uId = (currentUser != null && currentUser.getUserID() != null) ? currentUser.getUserID() : "";
             new views.Auth.ChangePasswordGUI(uId).setVisible(true);
         } else if (src == btnLogout) {

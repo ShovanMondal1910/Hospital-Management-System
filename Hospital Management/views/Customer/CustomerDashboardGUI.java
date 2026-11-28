@@ -3,7 +3,13 @@ package views.Customer;
 import controllers.CustomerController;
 import models.Customer;
 import models.User;
+import views.Appointment.BookAppointmentGUI;
+import views.Appointment.CancelAppointmentGUI;
+import views.Appointment.RescheduleAppointmentGUI;
+import views.Appointment.ViewAllAppointmentsGUI;
 import views.Auth.LoginGUI;
+import views.Doctor.ViewAllDoctorGUI;
+import views.Room.ViewAllRoomsGUI;
 
 import javax.swing.*;
 import java.awt.*;
@@ -17,9 +23,12 @@ public class CustomerDashboardGUI extends JFrame implements ActionListener {
 
     private JButton btnViewProfile;
     private JButton btnUpdateProfile;
-    private JButton btnViewPatients;
-    private JButton btnChangePassword;
-    private JButton btnLogout, btnExit;
+    private JButton btnViewDoctors;
+    private JButton btnBookAppointment;
+    private JButton btnViewMyAppointments;
+    private JButton btnRescheduleAppointment;
+    private JButton btnViewRooms;
+    private JButton btnChangePassword, btnLogout, btnExit;
 
     public CustomerDashboardGUI() {
         this(new User("Customer", "", "patient@hospital.com", 3));
@@ -34,7 +43,7 @@ public class CustomerDashboardGUI extends JFrame implements ActionListener {
 
     private void initFrame() {
         setTitle("Customer Dashboard");
-        setSize(500, 350);
+        setSize(560, 520);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout(10, 10));
@@ -47,25 +56,37 @@ public class CustomerDashboardGUI extends JFrame implements ActionListener {
         lblHeader.setBorder(BorderFactory.createEmptyBorder(15, 0, 10, 0));
         add(lblHeader, BorderLayout.NORTH);
 
-        // Center Panel: Simple Customer actions
-        JPanel centerPanel = new JPanel(new GridLayout(3, 1, 10, 12));
-        centerPanel.setBorder(BorderFactory.createTitledBorder("My Account"));
+        // Center Panel: Patient Services & Appointment management
+        JPanel centerPanel = new JPanel(new GridLayout(7, 1, 10, 8));
+        centerPanel.setBorder(BorderFactory.createTitledBorder("Patient Services & Appointments"));
 
         btnViewProfile = new JButton("View My Profile");
         btnUpdateProfile = new JButton("Update My Information");
-        btnViewPatients = new JButton("View Customer Directory");
+        btnViewDoctors = new JButton("View Doctors & Schedules");
+        btnBookAppointment = new JButton("Book Doctor Appointment");
+        btnViewMyAppointments = new JButton("View All Appointments");
+        btnRescheduleAppointment = new JButton("Reschedule Appointment");
+        btnViewRooms = new JButton("View Room & Bed Availability");
 
         btnViewProfile.addActionListener(this);
         btnUpdateProfile.addActionListener(this);
-        btnViewPatients.addActionListener(this);
+        btnViewDoctors.addActionListener(this);
+        btnBookAppointment.addActionListener(this);
+        btnViewMyAppointments.addActionListener(this);
+        btnRescheduleAppointment.addActionListener(this);
+        btnViewRooms.addActionListener(this);
 
         centerPanel.add(btnViewProfile);
         centerPanel.add(btnUpdateProfile);
-        centerPanel.add(btnViewPatients);
+        centerPanel.add(btnViewDoctors);
+        centerPanel.add(btnBookAppointment);
+        centerPanel.add(btnViewMyAppointments);
+        centerPanel.add(btnRescheduleAppointment);
+        centerPanel.add(btnViewRooms);
 
         // Wrapper for padding
         JPanel wrapper = new JPanel(new FlowLayout(FlowLayout.CENTER));
-        centerPanel.setPreferredSize(new Dimension(360, 160));
+        centerPanel.setPreferredSize(new Dimension(420, 330));
         wrapper.add(centerPanel);
         add(wrapper, BorderLayout.CENTER);
 
@@ -91,8 +112,17 @@ public class CustomerDashboardGUI extends JFrame implements ActionListener {
             handleViewProfile();
         } else if (src == btnUpdateProfile) {
             new UpdateCustomerGUI().setVisible(true);
-        } else if (src == btnViewPatients) {
-            new ViewAllCustomerGUI().setVisible(true);
+        } else if (src == btnViewDoctors) {
+            new ViewAllDoctorGUI().setVisible(true);
+        } else if (src == btnBookAppointment) {
+            String pId = (currentUser != null && currentUser.getUserID() != null) ? currentUser.getUserID() : "";
+            new BookAppointmentGUI(pId).setVisible(true);
+        } else if (src == btnViewMyAppointments) {
+            new ViewAllAppointmentsGUI().setVisible(true);
+        } else if (src == btnRescheduleAppointment) {
+            new RescheduleAppointmentGUI().setVisible(true);
+        } else if (src == btnViewRooms) {
+            new ViewAllRoomsGUI().setVisible(true);
         } else if (src == btnChangePassword) {
             String uId = (currentUser != null && currentUser.getUserID() != null) ? currentUser.getUserID() : "";
             new views.Auth.ChangePasswordGUI(uId).setVisible(true);

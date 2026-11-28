@@ -132,6 +132,9 @@ public class LoginGUI extends JFrame implements ActionListener {
             case 3:
                 new CustomerDashboardGUI(user).setVisible(true);
                 break;
+            case 4:
+                new views.Doctor.ViewAllDoctorGUI().setVisible(true);
+                break;
             default:
                 JOptionPane.showMessageDialog(null,
                         "Unknown role: " + role,
