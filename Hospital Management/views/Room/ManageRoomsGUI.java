@@ -14,7 +14,7 @@ public class ManageRoomsGUI extends JFrame implements ActionListener {
     private JComboBox<String> cmbRoomType;
     private JTextField txtDailyCharge;
     private JComboBox<String> cmbStatus;
-    private JButton btnAddRoom, btnClear;
+    private JButton btnAddRoom, btnDeleteRoom, btnClear;
 
     private RoomController roomController;
 
@@ -91,6 +91,10 @@ public class ManageRoomsGUI extends JFrame implements ActionListener {
         btnAddRoom.addActionListener(this);
         btnPanel.add(btnAddRoom);
 
+        btnDeleteRoom = new JButton("Delete Room");
+        btnDeleteRoom.addActionListener(this);
+        btnPanel.add(btnDeleteRoom);
+
         btnClear = new JButton("Clear");
         btnClear.addActionListener(this);
         btnPanel.add(btnClear);
@@ -102,6 +106,8 @@ public class ManageRoomsGUI extends JFrame implements ActionListener {
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == btnAddRoom) {
             handleAddRoom();
+        } else if (e.getSource() == btnDeleteRoom) {
+            new DeleteRoomGUI().setVisible(true);
         } else if (e.getSource() == btnClear) {
             resetForm();
         }

@@ -67,7 +67,8 @@ The application features a secure, role-based login gateway that automatically d
   - `AdmitPatientGUI`: Search or select from available Wards, Cabins, and ICU beds, lookup patient ID/name, view daily charge, and admit patient with auto-timestamping.
   - `DischargePatientGUI`: Select occupied rooms, inspect patient details, and discharge patient to instantly mark bed as Available.
   - `ManageRoomsGUI`: Add and configure new hospital rooms and beds (Ward, Cabin, ICU) and set initial maintenance status.
-  - `ViewAllRoomsGUI`: Full room/bed status table with **Filter by Status** (`All Statuses`, `Available`, `Occupied`, `Maintenance`), and direct action buttons for Admit, Discharge, and Toggle Maintenance.
+  - `DeleteRoomGUI`: Search room by ID, inspect occupancy details with safety prevention for occupied rooms, and permanently delete room.
+  - `ViewAllRoomsGUI`: Full room/bed status table with **Filter by Status** (`All Statuses`, `Available`, `Occupied`, `Maintenance`), and direct action buttons for Admit, Discharge, Delete, and Toggle Maintenance.
 
 ### 4. Robust File Storage & Parsing
 - **Zero Database Requirement**: All records persist locally inside plain text files (`Users.txt`, `Admins.txt`, `Staffs.txt`, and `Customers.txt`).
@@ -181,6 +182,7 @@ Hospital-Management-System/
             ├── AdmitPatientGUI.java           # GUI to admit patient to available ward/cabin/ICU
             ├── DischargePatientGUI.java       # GUI to discharge patient & free up bed
             ├── ManageRoomsGUI.java            # GUI to configure rooms & initial maintenance
+            ├── DeleteRoomGUI.java             # GUI to search & safely delete room/bed records
             └── ViewAllRoomsGUI.java           # GUI table with status filter & admit/discharge actions
 ```
 
@@ -303,5 +305,6 @@ roomID, roomType, status, patientID, patientName, dailyCharge, admissionDate
      java -cp bin views.Room.AdmitPatientGUI
      java -cp bin views.Room.DischargePatientGUI
      java -cp bin views.Room.ManageRoomsGUI
+     java -cp bin views.Room.DeleteRoomGUI
      java -cp bin views.Room.ViewAllRoomsGUI
      ```

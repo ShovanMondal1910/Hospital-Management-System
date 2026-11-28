@@ -18,6 +18,7 @@ public class ViewAllRoomsGUI extends JFrame implements ActionListener {
     private JButton btnAdmit;
     private JButton btnDischarge;
     private JButton btnToggleMaintenance;
+    private JButton btnDeleteRoom;
     private JButton btnRefresh;
     private JButton btnClose;
 
@@ -77,18 +78,21 @@ public class ViewAllRoomsGUI extends JFrame implements ActionListener {
         btnAdmit = new JButton("Admit Patient");
         btnDischarge = new JButton("Discharge Selected");
         btnToggleMaintenance = new JButton("Toggle Maintenance");
+        btnDeleteRoom = new JButton("Delete Room");
         btnRefresh = new JButton("Refresh");
         btnClose = new JButton("Close");
 
         btnAdmit.addActionListener(this);
         btnDischarge.addActionListener(this);
         btnToggleMaintenance.addActionListener(this);
+        btnDeleteRoom.addActionListener(this);
         btnRefresh.addActionListener(this);
         btnClose.addActionListener(this);
 
         btnPanel.add(btnAdmit);
         btnPanel.add(btnDischarge);
         btnPanel.add(btnToggleMaintenance);
+        btnPanel.add(btnDeleteRoom);
         btnPanel.add(btnRefresh);
         btnPanel.add(btnClose);
         add(btnPanel, BorderLayout.SOUTH);
@@ -125,6 +129,14 @@ public class ViewAllRoomsGUI extends JFrame implements ActionListener {
             handleDischargeSelected();
         } else if (e.getSource() == btnToggleMaintenance) {
             handleToggleMaintenance();
+        } else if (e.getSource() == btnDeleteRoom) {
+            int row = table.getSelectedRow();
+            if (row != -1) {
+                String roomId = (String) tableModel.getValueAt(row, 0);
+                new DeleteRoomGUI(roomId).setVisible(true);
+            } else {
+                new DeleteRoomGUI().setVisible(true);
+            }
         } else if (e.getSource() == btnClose) {
             dispose();
         }
