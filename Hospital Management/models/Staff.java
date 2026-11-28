@@ -12,7 +12,7 @@ public class Staff extends User {
         super();
     }
 
-    public Staff(String userID, String gender, String name, String NID,
+    public Staff(String userID, String name, String gender, String NID,
             String address, String phoneNumber, String email, String joinAs) {
         super(userID, "", email, 2);
         this.name = name;
