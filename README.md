@@ -20,6 +20,10 @@ This system provides a modular, object-oriented platform for hospital administra
   - Searches for existing administrators by `User ID`.
   - Automatically loads and locks the User ID to prevent key corruption.
   - Allows editing personal and contact information while preserving the existing password securely in `Users.txt`.
+- **Delete Admin (`DeleteAdminGUI`)**:
+  - Searches and previews administrator details before deletion.
+  - Confirmation prompt prevents accidental data removal.
+  - Synchronously purges records from both `Admins.txt` and `Users.txt`.
 - **View All Admins (`ViewAllAdminGUI`)**:
   - Displays all registered administrators in a structured, non-editable `JTable`.
   - One-click **Refresh** button to reload real-time data from disk.
@@ -31,6 +35,10 @@ This system provides a modular, object-oriented platform for hospital administra
 - **Update Staff (`UpdateStaffGUI`)**:
   - Searches for existing staff members by `User ID`.
   - Enables modifying profile details while keeping authentication passwords protected.
+- **Delete Staff (`DeleteStaffGUI`)**:
+  - Searches and previews staff member details before deletion.
+  - Confirmation prompt prevents accidental deletion.
+  - Synchronously purges records from both `Staffs.txt` and `Users.txt`.
 - **View All Staff (`ViewAllStaffGUI`)**:
   - Displays all registered staff members in a scrollable, non-editable `JTable` with live refresh.
 
@@ -71,8 +79,8 @@ The project is structured according to the **Model-View-Controller (MVC)** patte
   - `StaffController.java`: Central business logic for staff operations.
   - `CustomerController.java`: Central business logic for customer operations.
 - **Views (`views/`)**:
-  - `views/Admin/`: GUI frames (`AddAdminGUI`, `UpdateAdminGUI`, `ViewAllAdminGUI`).
-  - `views/Staff/`: GUI frames (`AddStaffGUI`, `UpdateStaffGUI`, `ViewAllStaffGUI`).
+  - `views/Admin/`: GUI frames (`AddAdminGUI`, `UpdateAdminGUI`, `DeleteAdminGUI`, `ViewAllAdminGUI`).
+  - `views/Staff/`: GUI frames (`AddStaffGUI`, `UpdateStaffGUI`, `DeleteStaffGUI`, `ViewAllStaffGUI`).
   - `views/Customer/`: GUI frames (`AddCustomerGUI`, `UpdateCustomerGUI`, `DeleteCustomerGUI`, `ViewAllCustomerGUI`).
 
 ---
@@ -106,10 +114,12 @@ Hospital-Management-System/
         ├── Admin/
         │   ├── AddAdminGUI.java               # GUI to register new administrators
         │   ├── UpdateAdminGUI.java            # GUI to search & update admin profiles
+        │   ├── DeleteAdminGUI.java            # GUI to search & delete admin profiles
         │   └── ViewAllAdminGUI.java           # GUI table displaying all administrators
         ├── Staff/
         │   ├── AddStaffGUI.java               # GUI to register new staff members
         │   ├── UpdateStaffGUI.java            # GUI to search & update staff profiles
+        │   ├── DeleteStaffGUI.java            # GUI to search & delete staff profiles
         │   └── ViewAllStaffGUI.java           # GUI table displaying all staff members
         └── Customer/
             ├── AddCustomerGUI.java            # GUI to register new customers / patients
@@ -183,11 +193,13 @@ userID, name, gender, NID, address, phoneNumber, email, customerType
      ```bash
      java -cp bin views.Staff.AddStaffGUI
      java -cp bin views.Staff.UpdateStaffGUI
+     java -cp bin views.Staff.DeleteStaffGUI
      java -cp bin views.Staff.ViewAllStaffGUI
      ```
    - **Admin Module**:
      ```bash
      java -cp bin views.Admin.AddAdminGUI
      java -cp bin views.Admin.UpdateAdminGUI
+     java -cp bin views.Admin.DeleteAdminGUI
      java -cp bin views.Admin.ViewAllAdminGUI
      ```

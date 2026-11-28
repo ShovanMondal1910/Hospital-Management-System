@@ -116,6 +116,56 @@ public class StaffController {
         return false;
     }
 
+    // Delete a Staff record from both Staffs.txt and Users.txt
+    public boolean deleteStaff(String userID) {
+        if (userID == null || userID.trim().isEmpty()) {
+            return false;
+        }
+
+        String targetId = userID.trim();
+
+        // 1. Remove from Staffs.txt
+        List<String> staffLines = FileIO.readFile(staffFilePath);
+        boolean staffFound = false;
+        List<String> updatedStaffLines = new ArrayList<>();
+        for (String line : staffLines) {
+            Staff s = parseStaffLine(line);
+            if (s != null && s.getUserID().equalsIgnoreCase(targetId)) {
+                staffFound = true;
+            } else {
+                updatedStaffLines.add(line);
+            }
+        }
+
+        // 2. Remove from Users.txt
+        List<String> userLines = FileIO.readFile(userFilePath);
+        boolean userFound = false;
+        List<String> updatedUserLines = new ArrayList<>();
+        for (String line : userLines) {
+            String uId = "";
+            if (line.contains("User ID:")) {
+                uId = extractValue(line, "User ID:");
+            } else {
+                String[] parts = line.split(",");
+                if (parts.length > 0) uId = parts[0].trim();
+            }
+
+            if (uId.equalsIgnoreCase(targetId)) {
+                userFound = true;
+            } else {
+                updatedUserLines.add(line);
+            }
+        }
+
+        if (staffFound || userFound) {
+            boolean staffFileUpdated = FileIO.writeFile(staffFilePath, updatedStaffLines);
+            boolean userFileUpdated = FileIO.writeFile(userFilePath, updatedUserLines);
+            return staffFileUpdated && userFileUpdated;
+        }
+
+        return false;
+    }
+
     // Parse a line from Staffs.txt supporting commas inside Address
     private Staff parseStaffLine(String line) {
         if (line == null || line.trim().isEmpty()) {

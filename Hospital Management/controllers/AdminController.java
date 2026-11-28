@@ -116,6 +116,56 @@ public class AdminController {
         return false;
     }
 
+    // Delete an Admin record from both Admins.txt and Users.txt
+    public boolean deleteAdmin(String userID) {
+        if (userID == null || userID.trim().isEmpty()) {
+            return false;
+        }
+
+        String targetId = userID.trim();
+
+        // 1. Remove from Admins.txt
+        List<String> adminLines = FileIO.readFile(adminFilePath);
+        boolean adminFound = false;
+        List<String> updatedAdminLines = new ArrayList<>();
+        for (String line : adminLines) {
+            Admin a = parseAdminLine(line);
+            if (a != null && a.getUserID().equalsIgnoreCase(targetId)) {
+                adminFound = true;
+            } else {
+                updatedAdminLines.add(line);
+            }
+        }
+
+        // 2. Remove from Users.txt
+        List<String> userLines = FileIO.readFile(userFilePath);
+        boolean userFound = false;
+        List<String> updatedUserLines = new ArrayList<>();
+        for (String line : userLines) {
+            String uId = "";
+            if (line.contains("User ID:")) {
+                uId = extractValue(line, "User ID:");
+            } else {
+                String[] parts = line.split(",");
+                if (parts.length > 0) uId = parts[0].trim();
+            }
+
+            if (uId.equalsIgnoreCase(targetId)) {
+                userFound = true;
+            } else {
+                updatedUserLines.add(line);
+            }
+        }
+
+        if (adminFound || userFound) {
+            boolean adminFileUpdated = FileIO.writeFile(adminFilePath, updatedAdminLines);
+            boolean userFileUpdated = FileIO.writeFile(userFilePath, updatedUserLines);
+            return adminFileUpdated && userFileUpdated;
+        }
+
+        return false;
+    }
+
     // Parse a line from Admins.txt supporting commas inside Address
     private Admin parseAdminLine(String line) {
         if (line == null || line.trim().isEmpty()) {
