@@ -4,7 +4,6 @@ import controllers.CustomerController;
 import models.Customer;
 import models.User;
 import views.Appointment.BookAppointmentGUI;
-import views.Appointment.CancelAppointmentGUI;
 import views.Appointment.RescheduleAppointmentGUI;
 import views.Appointment.ViewAllAppointmentsGUI;
 import views.Auth.LoginGUI;
