@@ -8,54 +8,51 @@ A desktop-based Hospital Management System developed in Java using **Swing** for
 
 This system provides a modular, object-oriented platform for hospital administrative, staff, and customer/patient operations. It implements the **Model-View-Controller (MVC)** architectural pattern to separate business logic, data persistence, and graphical user interfaces.
 
+The application features a secure, role-based login gateway that automatically directs users to their dedicated dashboard based on their access permissions:
+- **Role 1 (Admin)** $\rightarrow$ Opens **`AdminDashboardGUI`**
+- **Role 2 (Staff)** $\rightarrow$ Opens **`StaffDashboardGUI`**
+- **Role 3 (Customer / Patient)** $\rightarrow$ Opens **`CustomerDashboardGUI`**
+
 ---
 
 ## 🚀 Key Features
 
-### 1. Admin Management
-- **Add Admin (`AddAdminGUI`)**:
-  - Registers new administrative accounts with credentials and personal profiles.
-  - Automatically splits and stores authentication data in `Users.txt` (Role: 1) and full profile details in `Admins.txt`.
-- **Update Admin (`UpdateAdminGUI`)**:
-  - Searches for existing administrators by `User ID`.
-  - Automatically loads and locks the User ID to prevent key corruption.
-  - Allows editing personal and contact information while preserving the existing password securely in `Users.txt`.
-- **Delete Admin (`DeleteAdminGUI`)**:
-  - Searches and previews administrator details before deletion.
-  - Confirmation prompt prevents accidental data removal.
-  - Synchronously purges records from both `Admins.txt` and `Users.txt`.
-- **View All Admins (`ViewAllAdminGUI`)**:
-  - Displays all registered administrators in a structured, non-editable `JTable`.
-  - One-click **Refresh** button to reload real-time data from disk.
+### 1. Authentication & Role-Based Routing (`LoginGUI`)
+- **Central Entry Gateway**: Authenticates users against `Users.txt` using either their **User ID** or **Email address** and password.
+- **Dynamic Role Dispatcher**:
+  - **Role 1 (Admin)**: Grants unrestricted administrative access across the entire hospital system.
+  - **Role 2 (Staff)**: Opens the staff portal focused on patient registration, patient updates, and staff directories.
+  - **Role 3 (Customer / Patient)**: Opens the patient care portal to view profile details, updates, and hospital care hotlines.
+- **Interactive Security**: Toggleable "Show Password" checkbox, Enter-key submission binding, and safe logout flows.
 
-### 2. Staff Management
-- **Add Staff (`AddStaffGUI`)**:
-  - Registers new hospital staff members (Nurses, Pharmacists, Lab Technicians, Receptionists, Ward Boys).
-  - Stores authentication data in `Users.txt` (Role: 2) and staff profile details in `Staffs.txt`.
-- **Update Staff (`UpdateStaffGUI`)**:
-  - Searches for existing staff members by `User ID`.
-  - Enables modifying profile details while keeping authentication passwords protected.
-- **Delete Staff (`DeleteStaffGUI`)**:
-  - Searches and previews staff member details before deletion.
-  - Confirmation prompt prevents accidental deletion.
-  - Synchronously purges records from both `Staffs.txt` and `Users.txt`.
-- **View All Staff (`ViewAllStaffGUI`)**:
-  - Displays all registered staff members in a scrollable, non-editable `JTable` with live refresh.
+### 2. Role-Specific Dashboards
+- **Admin Dashboard (`AdminDashboardGUI`)**:
+  - Organized into 3 modular sections: Admin Management, Staff Management, and Customer Management.
+  - Quick action buttons to launch Add, Update, Delete, and View All screens for every entity.
+  - Single-click Logout to return to `LoginGUI` and graceful Exit.
+- **Staff Dashboard (`StaffDashboardGUI`)**:
+  - Full control over patient/customer records (Add, Update, Delete, View All).
+  - Quick access to the hospital staff directory and clinical care guidelines.
+- **Customer Dashboard (`CustomerDashboardGUI`)**:
+  - View detailed personal profile and patient category (Outpatient, Inpatient, Emergency, Regular).
+  - Modify personal profile and view hospital helpdesk/emergency helpline contacts.
 
-### 3. Customer / Patient Management
-- **Add Customer (`AddCustomerGUI`)**:
-  - Registers new hospital customers and patients (Regular, Outpatient, Inpatient, Emergency).
-  - Automatically stores authentication data in `Users.txt` (Role: 3) and full patient profile details in `Customers.txt`.
-- **Update Customer (`UpdateCustomerGUI`)**:
-  - Searches for existing customers by `User ID`.
-  - Locks User ID upon retrieval and allows modifying contact details, address, and patient category.
-  - Preserves existing authentication passwords securely in `Users.txt` without exposing them.
-- **Delete Customer (`DeleteCustomerGUI`)**:
-  - Searches and previews customer profile details before deletion.
-  - Confirmation dialog prevents accidental data loss.
-  - Safely deletes records from both `Customers.txt` and `Users.txt`.
-- **View All Customers (`ViewAllCustomerGUI`)**:
-  - Displays all registered customers in a clean, non-editable `JTable` with live data reload.
+### 3. Entity Management Modules (Full CRUD)
+- **Admin Management (`views/Admin/`)**:
+  - `AddAdminGUI`: Registers new administrators with dual-file credential and profile persistence.
+  - `UpdateAdminGUI`: Search by ID, locks ID to prevent key corruption, and updates profile without exposing passwords.
+  - `DeleteAdminGUI`: Search and preview administrator profile with confirmation dialog before permanent deletion.
+  - `ViewAllAdminGUI`: Non-editable `JTable` with real-time refresh.
+- **Staff Management (`views/Staff/`)**:
+  - `AddStaffGUI`: Registers staff members (Nurses, Pharmacists, Lab Technicians, Receptionists, Ward Boys).
+  - `UpdateStaffGUI`: Modifies staff profile details while retaining original password securely.
+  - `DeleteStaffGUI`: Search, preview, and delete staff member with dual-file synchronization.
+  - `ViewAllStaffGUI`: Displays all registered staff members in a scrollable table with live reload.
+- **Customer / Patient Management (`views/Customer/`)**:
+  - `AddCustomerGUI`: Registers patients under categories: Regular, Outpatient, Inpatient, Emergency.
+  - `UpdateCustomerGUI`: Searches and modifies patient contact details and categories.
+  - `DeleteCustomerGUI`: Safely discharges/deletes patient records from both `Customers.txt` and `Users.txt`.
+  - `ViewAllCustomerGUI`: Clean, scrollable table displaying all registered patients.
 
 ### 4. Robust File Storage & Parsing
 - **Zero Database Requirement**: All records persist locally inside plain text files (`Users.txt`, `Admins.txt`, `Staffs.txt`, and `Customers.txt`).
@@ -75,13 +72,15 @@ The project is structured according to the **Model-View-Controller (MVC)** patte
   - `Customer.java`: Inherits from `User` with customer/patient profile details (Role: 3).
 - **Controllers (`controllers/`)**:
   - `FileIO.java`: Static utility class utilizing modern Java Try-with-resources and UTF-8 encoding for safe file operations.
+  - `AuthController.java`: Verifies user credentials, resolves roles, and handles password management.
   - `AdminController.java`: Central business logic for admin operations.
   - `StaffController.java`: Central business logic for staff operations.
   - `CustomerController.java`: Central business logic for customer operations.
 - **Views (`views/`)**:
-  - `views/Admin/`: GUI frames (`AddAdminGUI`, `UpdateAdminGUI`, `DeleteAdminGUI`, `ViewAllAdminGUI`).
-  - `views/Staff/`: GUI frames (`AddStaffGUI`, `UpdateStaffGUI`, `DeleteStaffGUI`, `ViewAllStaffGUI`).
-  - `views/Customer/`: GUI frames (`AddCustomerGUI`, `UpdateCustomerGUI`, `DeleteCustomerGUI`, `ViewAllCustomerGUI`).
+  - `views/Auth/`: Login gateway (`LoginGUI`).
+  - `views/Admin/`: Dashboard and CRUD frames (`AdminDashboardGUI`, `AddAdminGUI`, `UpdateAdminGUI`, `DeleteAdminGUI`, `ViewAllAdminGUI`).
+  - `views/Staff/`: Dashboard and CRUD frames (`StaffDashboardGUI`, `AddStaffGUI`, `UpdateStaffGUI`, `DeleteStaffGUI`, `ViewAllStaffGUI`).
+  - `views/Customer/`: Dashboard and CRUD frames (`CustomerDashboardGUI`, `AddCustomerGUI`, `UpdateCustomerGUI`, `DeleteCustomerGUI`, `ViewAllCustomerGUI`).
 
 ---
 
@@ -94,6 +93,7 @@ Hospital-Management-System/
 │
 └── Hospital Management/
     ├── controllers/
+    │   ├── AuthController.java                # Authentication logic & role resolution
     │   ├── AdminController.java               # Business logic & file orchestration for Admins
     │   ├── StaffController.java               # Business logic & file orchestration for Staff
     │   ├── CustomerController.java            # Business logic & file orchestration for Customers
@@ -111,22 +111,38 @@ Hospital-Management-System/
     │   └── Customer.java                      # Customer model class (Child of User, Role: 3)
     │
     └── views/
+        ├── Auth/
+        │   └── LoginGUI.java                  # Main application login screen with role routing
         ├── Admin/
+        │   ├── AdminDashboardGUI.java         # Central dashboard for administrators
         │   ├── AddAdminGUI.java               # GUI to register new administrators
         │   ├── UpdateAdminGUI.java            # GUI to search & update admin profiles
         │   ├── DeleteAdminGUI.java            # GUI to search & delete admin profiles
         │   └── ViewAllAdminGUI.java           # GUI table displaying all administrators
         ├── Staff/
+        │   ├── StaffDashboardGUI.java         # Portal for hospital staff members
         │   ├── AddStaffGUI.java               # GUI to register new staff members
         │   ├── UpdateStaffGUI.java            # GUI to search & update staff profiles
         │   ├── DeleteStaffGUI.java            # GUI to search & delete staff profiles
         │   └── ViewAllStaffGUI.java           # GUI table displaying all staff members
         └── Customer/
+            ├── CustomerDashboardGUI.java      # Portal for patients / customers
             ├── AddCustomerGUI.java            # GUI to register new customers / patients
             ├── UpdateCustomerGUI.java         # GUI to search & update customer profiles
             ├── DeleteCustomerGUI.java         # GUI to search & delete customer profiles
             └── ViewAllCustomerGUI.java        # GUI table displaying all customers
 ```
+
+---
+
+## 🔑 Account Registration & Setup
+
+The system starts with clean data files. You can register your initial accounts directly through the registration screens:
+- **Admin Registration**: Run `AddAdminGUI` to create an administrator account (Role: 1).
+- **Staff Registration**: Run `AddStaffGUI` to create staff accounts (Role: 2).
+- **Customer Registration**: Run `AddCustomerGUI` to create patient/customer accounts (Role: 3).
+
+Once created, accounts can immediately be used to log in via `LoginGUI`.
 
 ---
 
@@ -167,7 +183,7 @@ userID, name, gender, NID, address, phoneNumber, email, customerType
 
 ### Running with an IDE
 1. Open the repository root folder in your IDE (Eclipse, IntelliJ IDEA, NetBeans, VS Code).
-2. Right-click any GUI class in `views/Admin/`, `views/Staff/`, or `views/Customer/` and select **Run**.
+2. Right-click **`views/Auth/LoginGUI.java`** and select **Run**.
 
 ### Running from the Command Line
 
@@ -178,28 +194,24 @@ userID, name, gender, NID, address, phoneNumber, email, customerType
 
 2. Compile all source files:
    ```bash
-   javac -d bin models/*.java controllers/*.java views/Admin/*.java views/Staff/*.java views/Customer/*.java
+   javac -d bin models/*.java controllers/*.java views/Auth/*.java views/Admin/*.java views/Staff/*.java views/Customer/*.java
    ```
 
-3. Run GUI screens:
-   - **Customer Module**:
+3. Launch the Application:
+   ```bash
+   java -cp bin views.Auth.LoginGUI
+   ```
+
+4. Or launch individual Dashboards directly:
+   - **Admin Dashboard**:
      ```bash
-     java -cp bin views.Customer.AddCustomerGUI
-     java -cp bin views.Customer.UpdateCustomerGUI
-     java -cp bin views.Customer.DeleteCustomerGUI
-     java -cp bin views.Customer.ViewAllCustomerGUI
+     java -cp bin views.Admin.AdminDashboardGUI
      ```
-   - **Staff Module**:
+   - **Staff Dashboard**:
      ```bash
-     java -cp bin views.Staff.AddStaffGUI
-     java -cp bin views.Staff.UpdateStaffGUI
-     java -cp bin views.Staff.DeleteStaffGUI
-     java -cp bin views.Staff.ViewAllStaffGUI
+     java -cp bin views.Staff.StaffDashboardGUI
      ```
-   - **Admin Module**:
+   - **Customer Dashboard**:
      ```bash
-     java -cp bin views.Admin.AddAdminGUI
-     java -cp bin views.Admin.UpdateAdminGUI
-     java -cp bin views.Admin.DeleteAdminGUI
-     java -cp bin views.Admin.ViewAllAdminGUI
+     java -cp bin views.Customer.CustomerDashboardGUI
      ```
