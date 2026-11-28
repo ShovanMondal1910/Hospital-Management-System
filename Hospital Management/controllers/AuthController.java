@@ -52,10 +52,18 @@ public class AuthController {
     }
 
     /**
-     * Updates password for a given User ID.
+     * Updates password for a given User ID or Email.
      */
-    public boolean changePassword(String userID, String currentPassword, String newPassword) {
-        if (userID == null || currentPassword == null || newPassword == null) {
+    public boolean changePassword(String identifier, String currentPassword, String newPassword) {
+        if (identifier == null || currentPassword == null || newPassword == null) {
+            return false;
+        }
+
+        String searchKey = identifier.trim();
+        String currPass = currentPassword.trim();
+        String newPass = newPassword.trim();
+
+        if (searchKey.isEmpty() || currPass.isEmpty() || newPass.isEmpty()) {
             return false;
         }
 
@@ -64,14 +72,19 @@ public class AuthController {
 
         for (int i = 0; i < lines.size(); i++) {
             User user = parseUserLine(lines.get(i));
-            if (user != null && user.getUserID().equalsIgnoreCase(userID.trim())) {
-                if (user.getPassword().equals(currentPassword.trim())) {
-                    user.setPassword(newPassword.trim());
-                    lines.set(i, user.toStringUser());
-                    updated = true;
-                    break;
-                } else {
-                    return false; // Current password mismatch
+            if (user != null) {
+                boolean idMatches = user.getUserID() != null && user.getUserID().equalsIgnoreCase(searchKey);
+                boolean emailMatches = user.getEmail() != null && user.getEmail().equalsIgnoreCase(searchKey);
+
+                if (idMatches || emailMatches) {
+                    if (user.getPassword() != null && user.getPassword().equals(currPass)) {
+                        user.setPassword(newPass);
+                        lines.set(i, user.toStringUser());
+                        updated = true;
+                        break;
+                    } else {
+                        return false; // Current password mismatch
+                    }
                 }
             }
         }

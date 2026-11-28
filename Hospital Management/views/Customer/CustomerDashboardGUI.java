@@ -18,6 +18,7 @@ public class CustomerDashboardGUI extends JFrame implements ActionListener {
     private JButton btnViewProfile;
     private JButton btnUpdateProfile;
     private JButton btnViewPatients;
+    private JButton btnChangePassword;
     private JButton btnLogout, btnExit;
 
     public CustomerDashboardGUI() {
@@ -70,10 +71,13 @@ public class CustomerDashboardGUI extends JFrame implements ActionListener {
 
         // Bottom Bar
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+        btnChangePassword = new JButton("Change Password");
         btnLogout = new JButton("Logout");
         btnExit = new JButton("Exit");
+        btnChangePassword.addActionListener(this);
         btnLogout.addActionListener(this);
         btnExit.addActionListener(this);
+        bottomPanel.add(btnChangePassword);
         bottomPanel.add(btnLogout);
         bottomPanel.add(btnExit);
         add(bottomPanel, BorderLayout.SOUTH);
@@ -89,6 +93,9 @@ public class CustomerDashboardGUI extends JFrame implements ActionListener {
             new UpdateCustomerGUI().setVisible(true);
         } else if (src == btnViewPatients) {
             new ViewAllCustomerGUI().setVisible(true);
+        } else if (src == btnChangePassword) {
+            String uId = (currentUser != null && currentUser.getUserID() != null) ? currentUser.getUserID() : "";
+            new views.Auth.ChangePasswordGUI(uId).setVisible(true);
         } else if (src == btnLogout) {
             dispose();
             new LoginGUI().setVisible(true);

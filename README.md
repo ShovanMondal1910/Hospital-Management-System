@@ -78,7 +78,7 @@ The project is structured according to the **Model-View-Controller (MVC)** patte
   - `StaffController.java`: Central business logic for staff operations.
   - `CustomerController.java`: Central business logic for customer operations.
 - **Views (`views/`)**:
-  - `views/Auth/`: Login gateway (`LoginGUI`).
+  - `views/Auth/`: Login gateway (`LoginGUI`) and password management (`ChangePasswordGUI`).
   - `views/Admin/`: Dashboard and CRUD frames (`AdminDashboardGUI`, `AddAdminGUI`, `UpdateAdminGUI`, `DeleteAdminGUI`, `ViewAllAdminGUI`).
   - `views/Staff/`: Dashboard and CRUD frames (`StaffDashboardGUI`, `AddStaffGUI`, `UpdateStaffGUI`, `DeleteStaffGUI`, `ViewAllStaffGUI`).
   - `views/Customer/`: Dashboard and CRUD frames (`CustomerDashboardGUI`, `AddCustomerGUI`, `UpdateCustomerGUI`, `DeleteCustomerGUI`, `ViewAllCustomerGUI`).
@@ -114,7 +114,8 @@ Hospital-Management-System/
     │
     └── views/
         ├── Auth/
-        │   └── LoginGUI.java                  # Main application login screen with role routing
+        │   ├── LoginGUI.java                  # Main application login screen with role routing
+        │   └── ChangePasswordGUI.java         # Secure password change interface
         ├── Admin/
         │   ├── AdminDashboardGUI.java         # Central dashboard for administrators
         │   ├── AddAdminGUI.java               # GUI to register new administrators

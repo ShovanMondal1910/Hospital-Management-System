@@ -27,7 +27,7 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
     // Customer buttons
     private JButton btnAddCustomer, btnUpdateCustomer, btnDeleteCustomer, btnViewCustomers;
     // Navigation
-    private JButton btnLogout, btnExit;
+    private JButton btnChangePassword, btnLogout, btnExit;
 
     public AdminDashboardGUI() {
         this(new User("Admin", "", "admin@hospital.com", 1));
@@ -113,10 +113,13 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
 
         // Bottom Bar
         JPanel bottomPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 15, 10));
+        btnChangePassword = new JButton("Change Password");
         btnLogout = new JButton("Logout");
         btnExit = new JButton("Exit");
+        btnChangePassword.addActionListener(this);
         btnLogout.addActionListener(this);
         btnExit.addActionListener(this);
+        bottomPanel.add(btnChangePassword);
         bottomPanel.add(btnLogout);
         bottomPanel.add(btnExit);
         add(bottomPanel, BorderLayout.SOUTH);
@@ -157,7 +160,10 @@ public class AdminDashboardGUI extends JFrame implements ActionListener {
             new ViewAllCustomerGUI().setVisible(true);
         }
         // System actions
-        else if (src == btnLogout) {
+        else if (src == btnChangePassword) {
+            String uId = (currentUser != null && currentUser.getUserID() != null) ? currentUser.getUserID() : "";
+            new views.Auth.ChangePasswordGUI(uId).setVisible(true);
+        } else if (src == btnLogout) {
             dispose();
             new LoginGUI().setVisible(true);
         } else if (src == btnExit) {

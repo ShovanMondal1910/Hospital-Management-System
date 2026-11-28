@@ -20,6 +20,7 @@ public class LoginGUI extends JFrame implements ActionListener {
     private JPasswordField txtPassword;
     private JButton btnLogin;
     private JButton btnClear;
+    private JButton btnChangePassword;
 
     // Controller
     private AuthController authController;
@@ -32,7 +33,7 @@ public class LoginGUI extends JFrame implements ActionListener {
 
     private void initFrame() {
         setTitle("Login");
-        setSize(420, 260);
+        setSize(420, 290);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(null);
@@ -74,6 +75,11 @@ public class LoginGUI extends JFrame implements ActionListener {
         btnClear.addActionListener(this);
         add(btnClear);
 
+        btnChangePassword = new JButton("Change Password");
+        btnChangePassword.setBounds(160, 195, 190, 28);
+        btnChangePassword.addActionListener(this);
+        add(btnChangePassword);
+
         // Enter key triggers Login
         getRootPane().setDefaultButton(btnLogin);
     }
@@ -84,6 +90,8 @@ public class LoginGUI extends JFrame implements ActionListener {
             handleLogin();
         } else if (e.getSource() == btnClear) {
             resetForm();
+        } else if (e.getSource() == btnChangePassword) {
+            new ChangePasswordGUI(txtIdentifier.getText().trim()).setVisible(true);
         }
     }
 
