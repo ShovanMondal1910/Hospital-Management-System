@@ -1,7 +1,5 @@
 W-101, General Ward, Available, None, None, 500.0, N/A
 W-102, General Ward, Available, None, None, 500.0, N/A
-C-201, Single Cabin, Available, None, None, 2000.0, N/A
 C-202, Deluxe Cabin, Available, None, None, 3500.0, N/A
 ICU-01, ICU, Available, None, None, 6000.0, N/A
 ICU-02, ICU, Available, None, None, 6000.0, N/A
-11111, General Ward, Available, None, None, 50000.0, N/A
